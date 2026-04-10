@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finza — Portafolio de Productos 2026</title>
+<style>*, *::before, *::after { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }</style>
+<style>
+  :root {
+    --dark:    #02373F;
+    --teal:    #40A393;
+    --teal2:   #2A9D8F;
+    --light:   #F0F0F0;
+    --white:   #FFFFFF;
+    --gold:    #E9C46A;
+    --red:     #E63946;
+    --mid:     #6B8A8F;
+    --darkbg:  #021E24;
+    --card-bg: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(2,55,63,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(64,163,147,0.2);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 32px; height: 32px; position: relative; flex-shrink: 0;
+  }
+  .nav-logo-mark .bar { position: absolute; left: 0; right: 0; height: 4px; background: var(--light); border-radius: 1px; }
+  .nav-logo-mark .bar:nth-child(1) { top: 4px; }
+  .nav-logo-mark .bar:nth-child(2) { top: 14px; background: var(--teal); transform: skewY(-8deg); width: 80%; }
+  .nav-logo-mark .bar:nth-child(3) { top: 24px; }
+  .nav-title { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--white); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(240,240,240,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { background: var(--teal); color: var(--dark); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.8rem; padding: 8px 18px; border-radius: 12px; text-decoration: none; letter-spacing: 0.06em; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--teal2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(64,163,147,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(64,163,147,0.15); border: 1px solid rgba(64,163,147,0.35);
+    color: var(--teal); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    padding: 6px 14px; border-radius: 12px; width: fit-content;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+  .hero-h1 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; color: rgba(240,240,240,0.6);
+    line-height: 1.7; max-width: 42ch;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--dark);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.06em; padding: 14px 28px; border-radius: 12px;
+    text-decoration: none; transition: all 0.2s;
+    border: 2px solid var(--teal);
+  }
+  .btn-primary:hover { background: transparent; color: var(--teal); }
+  .btn-ghost {
+    background: transparent; color: var(--light);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 0.85rem;
+    letter-spacing: 0.06em; padding: 14px 28px; border-radius: 12px;
+    text-decoration: none; transition: all 0.2s;
+    border: 2px solid rgba(240,240,240,0.25);
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 8rem 4rem 6rem 3rem;
+    position: relative; z-index: 1;
+    border-left: 1px solid rgba(64,163,147,0.12);
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(64,163,147,0.15);
+    border: 1px solid rgba(64,163,147,0.15);
+    width: 100%;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-stat {
+    padding: 2rem;
+    background: rgba(2,30,36,0.5);
+    transition: background 0.2s;
+  }
+  .hero-stat:hover { background: rgba(64,163,147,0.08); }
+  .hero-stat-num {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800;
+    font-size: 2.8rem; color: var(--teal); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem; color: rgba(240,240,240,0.5); font-weight: 400; letter-spacing: 0.04em;
+  }
+  .hero-tagline {
+    margin-top: 2.5rem;
+    font-style: italic; font-weight: 300;
+    color: rgba(240,240,240,0.4); font-size: 0.9rem; letter-spacing: 0.02em;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--teal); }
+  .section-title {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1;
+    letter-spacing: -0.03em; color: var(--dark);
+    margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--white); }
+  .section-sub { font-size: 1rem; font-weight: 300; color: var(--mid); max-width: 55ch; line-height: 1.7; }
+  .section-sub.light { color: rgba(240,240,240,0.55); }
+
+  /* ── ECOSISTEMA MAP ── */
+  #ecosistema { background: var(--darkbg); }
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(64,163,147,0.12);
+    border: 1px solid rgba(64,163,147,0.12);
+    margin-top: 3rem;
+  }
+  .eco-col { background: rgba(2,30,36,0.6); padding: 2rem 1.5rem; }
+  .eco-col-header {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.7rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 1px;
+    margin-bottom: 1.5rem; display: inline-block;
+  }
+  .eco-col-header.c1 { background: var(--teal); color: var(--dark); }
+  .eco-col-header.c2 { background: var(--teal2); color: var(--dark); }
+  .eco-col-header.c3 { background: #1A6E66; color: var(--white); }
+  .eco-col-header.c4 { background: #6B8A8F; color: var(--white); }
+  .eco-product {
+    background: rgba(240,240,240,0.04);
+    border: 1px solid rgba(64,163,147,0.15);
+    border-radius: 12px; padding: 1rem 1.2rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s; cursor: default;
+  }
+  .eco-product:hover { background: rgba(64,163,147,0.08); border-color: rgba(64,163,147,0.4); transform: translateX(3px); }
+  .eco-product-name { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--light); }
+  .eco-product-sub { font-size: 0.75rem; color: var(--mid); margin-top: 2px; }
+  .eco-special { margin-top: 2rem; }
+  .eco-special-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: rgba(64,163,147,0.12);
+    border: 1px solid rgba(64,163,147,0.12);
+    margin-top: 1px;
+  }
+  .eco-crisis { background: rgba(230,57,70,0.08); border: 1px solid rgba(230,57,70,0.25); padding: 1.5rem; }
+  .eco-crisis .eco-product-name { color: var(--red); }
+  .eco-entrada { background: rgba(233,196,106,0.08); border: 1px solid rgba(233,196,106,0.25); padding: 1.5rem; }
+  .eco-entrada .eco-product-name { color: var(--gold); }
+
+  /* ── PRODUCTOS ── */
+  #productos { background: var(--light); }
+  .products-grid { display: flex; flex-direction: column; gap: 2rem; margin-top: 3.5rem; }
+
+  .product-card {
+    display: grid; grid-template-columns: 280px 1fr;
+    background: var(--white);
+    border: 1px solid rgba(2,55,63,0.08);
+    box-shadow: 0 4px 40px rgba(2,55,63,0.06);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-radius: 12px;
+  }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 50px rgba(2,55,63,0.12); }
+
+  .product-card-left {
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .product-card-left.c-teal    { background: var(--teal); }
+  .product-card-left.c-teal2   { background: var(--teal2); }
+  .product-card-left.c-dark3   { background: #1A6E66; }
+  .product-card-left.c-darkest { background: #0D5A52; }
+  .product-card-left.c-dark    { background: var(--dark); }
+  .product-card-left.c-gold    { background: var(--gold); }
+  .product-card-left.c-red     { background: var(--red); }
+
+  .product-stage {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .product-stage.dark-text { color: rgba(2,30,36,0.7); }
+  .product-stage.light-text { color: rgba(240,240,240,0.7); }
+
+  .product-name {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800;
+    font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.03em;
+    margin: 1rem 0 0.75rem;
+  }
+  .product-name.dark-text { color: var(--dark); }
+  .product-name.light-text { color: var(--white); }
+
+  .product-tagline {
+    font-style: italic; font-size: 0.88rem; font-weight: 300; line-height: 1.5;
+  }
+  .product-tagline.dark-text { color: rgba(2,30,36,0.75); }
+  .product-tagline.light-text { color: rgba(240,240,240,0.75); }
+
+  .product-price {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.04em; margin-top: auto; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .product-price.dark-text { color: var(--dark); border-color: rgba(0,0,0,0.12); }
+  .product-price.light-text { color: var(--white); }
+
+  .product-card-right { padding: 2.5rem 2.5rem; }
+  .product-advisor {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(2,55,63,0.05); border: 1px solid rgba(2,55,63,0.12);
+    border-radius: 12px; padding: 5px 12px;
+    font-size: 0.75rem; color: var(--dark); font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .product-advisor::before { content: '●'; color: var(--teal); font-size: 0.5rem; }
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .features-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.93rem; color: #3A5560; line-height: 1.5; font-weight: 400;
+  }
+  .features-list li::before {
+    content: '';
+    width: 4px; height: 4px; min-width: 4px;
+    background: var(--teal); border-radius: 50%;
+    margin-top: 0.55rem;
+  }
+  /* Variantes de color de icono */
+  .feat-gold li::before { background: var(--gold); }
+  .feat-red li::before { background: var(--red); }
+  .feat-darkest li::before { background: #0D5A52; }
+
+  /* Special cards */
+  .product-card.scale-card .product-card-left { background: var(--dark); }
+  .scale-callout {
+    background: rgba(233,196,106,0.08);
+    border: 1px solid rgba(233,196,106,0.35);
+    border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1.5rem;
+  }
+  .scale-callout p { font-size: 0.85rem; color: var(--gold); font-weight: 500; line-height: 1.5; }
+  .scale-callout strong { display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; margin-bottom: 0.25rem; }
+
+  /* ── MARKETING ── */
+  #marketing { background: var(--dark); }
+  .marketing-note {
+    background: rgba(64,163,147,0.08);
+    border: 1px solid rgba(64,163,147,0.2);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.5rem; border-radius: 12px;
+    font-size: 0.9rem; font-style: italic; color: rgba(240,240,240,0.6);
+    margin: 2rem 0 3rem;
+  }
+  .marketing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .mkt-card {
+    background: rgba(2,30,36,0.6);
+    border: 1px solid rgba(64,163,147,0.15);
+    border-radius: 12px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .mkt-card:hover { border-color: rgba(64,163,147,0.4); transform: translateY(-3px); }
+  .mkt-card-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(64,163,147,0.1);
+  }
+  .mkt-card-header.mkt-esencial { border-top: 3px solid var(--teal); }
+  .mkt-card-header.mkt-completo { border-top: 3px solid var(--teal2); }
+  .mkt-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); font-weight: 600; }
+  .mkt-name { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--white); margin: 0.4rem 0 0.25rem; }
+  .mkt-tagline { font-size: 0.82rem; font-style: italic; color: rgba(240,240,240,0.4); }
+  .mkt-body { padding: 2rem; }
+  .mkt-features { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 2rem; }
+  .mkt-features li { font-size: 0.88rem; color: rgba(240,240,240,0.65); display: flex; gap: 0.7rem; }
+  .mkt-features li::before { content: '→'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+  .mkt-price {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.1rem;
+    color: var(--teal); padding-top: 1.5rem;
+    border-top: 1px solid rgba(64,163,147,0.15);
+  }
+
+  /* ── EQUIPO ── */
+  #equipo { background: var(--light); }
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .team-card {
+    background: var(--white);
+    border: 1px solid rgba(2,55,63,0.08);
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(2,55,63,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .team-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(2,55,63,0.1); }
+  .team-card:nth-child(2) { border-left-color: var(--teal2); }
+  .team-card:nth-child(3) { border-left-color: #1A6E66; }
+  .team-card:nth-child(4) { border-left-color: #0D5A52; }
+  .team-name { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--dark); margin-bottom: 2px; }
+  .team-role { font-size: 0.78rem; color: var(--teal); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem; }
+  .team-bio { font-size: 0.88rem; color: #4A6570; line-height: 1.65; font-weight: 300; }
+
+  /* ── PASOS ── */
+  #pasos { background: var(--darkbg); }
+  .steps-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid; grid-template-columns: 80px 1fr;
+    border-bottom: 1px solid rgba(64,163,147,0.1);
+    padding: 2rem 0;
+    transition: background 0.2s;
+    padding-left: 0.5rem;
+  }
+  .step:hover { background: rgba(64,163,147,0.04); }
+  .step-num {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 3rem;
+    color: rgba(64,163,147,0.2); line-height: 1;
+  }
+  .step-body {}
+  .step-title { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--white); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.9rem; color: rgba(240,240,240,0.45); line-height: 1.6; font-weight: 300; }
+
+  /* ── CIERRE ── */
+  #cierre {
+    background: var(--dark);
+    min-height: 480px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #cierre::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(64,163,147,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cierre-inner { position: relative; z-index: 1; }
+  .cierre-logo {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 5rem;
+    color: var(--white); letter-spacing: -0.05em; line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .cierre-logo span { color: var(--teal); }
+  .cierre-sub { font-size: 1rem; color: rgba(240,240,240,0.45); margin-bottom: 2.5rem; font-weight: 300; }
+  .cierre-tagline { font-style: italic; font-size: 1.05rem; color: rgba(240,240,240,0.6); margin-bottom: 3rem; }
+  .cierre-contact {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--teal); color: var(--dark);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.1rem;
+    padding: 16px 36px; border-radius: 12px; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cierre-contact:hover { background: var(--teal2); }
+  .cierre-legal { margin-top: 3rem; font-size: 0.72rem; color: rgba(240,240,240,0.2); max-width: 60ch; line-height: 1.6; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { border-left: none; border-top: 1px solid rgba(64,163,147,0.12); }
+    .product-card { grid-template-columns: 1fr; }
+    .product-card-left { padding: 2rem; }
+    .marketing-grid, .team-grid { grid-template-columns: 1fr; }
+    .eco-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <span class="nav-title">Finza</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ecosistema">Portafolio</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#marketing">Marketing</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#pasos">Pasos</a></li>
+  </ul>
+  <a href="tel:+595983600066" class="nav-cta">CONTACTAR</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-badge">PORTAFOLIO 2026 · MODELO G4</div>
+    <h1 class="hero-h1">Asesoría de<br>gestión <span>empresarial</span></h1>
+    <p class="hero-sub">Productos estructurados por etapa. Cada servicio tiene nombre propio, precio claro y resultado esperado. Te acompañamos en el proceso.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">VER PRODUCTOS</a>
+      <a href="#ecosistema" class="btn-ghost">EL ECOSISTEMA</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">9</div>
+        <div class="hero-stat-label">Productos en portafolio</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Etapas del servicio</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">+25</div>
+        <div class="hero-stat-label">Años de experiencia</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Cupos Finza Scale</div>
+      </div>
+    </div>
+    <p class="hero-tagline">Más allá de las finanzas, hacia el éxito.</p>
+  </div>
+</section>
+
+<!-- ECOSISTEMA -->
+<section id="ecosistema">
+  <div class="container">
+    <div class="section-label">02 — EL ECOSISTEMA</div>
+    <h2 class="section-title light reveal">Mapa completo<br>del portafolio</h2>
+    <p class="section-sub light reveal">Cada producto encaja en una etapa lógica del crecimiento empresarial.</p>
+    <div class="eco-grid reveal">
+      <div class="eco-col">
+        <span class="eco-col-header c1">Etapa 1 · Orden</span>
+        <div class="eco-product"><div class="eco-product-name">Orden 90</div><div class="eco-product-sub">Paula González · 3 meses</div></div>
+        <div class="eco-product"><div class="eco-product-name">Caja Clara</div><div class="eco-product-sub">Carlos Bareiro · 3 meses</div></div>
+      </div>
+      <div class="eco-col">
+        <span class="eco-col-header c2">Etapa 2 · Crecimiento</span>
+        <div class="eco-product"><div class="eco-product-name">Revenue</div><div class="eco-product-sub">Carlos Franco · 3–6 meses</div></div>
+        <div class="eco-product"><div class="eco-product-name">Capital</div><div class="eco-product-sub">Carlos Bareiro · 3–6 meses</div></div>
+      </div>
+      <div class="eco-col">
+        <span class="eco-col-header c3">Etapa 3 · Escala ★</span>
+        <div class="eco-product"><div class="eco-product-name">Finza Scale</div><div class="eco-product-sub">Guillermo González · Mín. 6 meses</div></div>
+        <div class="eco-product" style="border-color:rgba(233,196,106,0.3)"><div class="eco-product-name" style="color:var(--gold)">Máx. 3 clientes</div><div class="eco-product-sub">Exclusividad garantizada</div></div>
+      </div>
+      <div class="eco-col">
+        <span class="eco-col-header c4">Entrada + Urgente</span>
+        <div class="eco-product" style="border-color:rgba(233,196,106,0.3)"><div class="eco-product-name" style="color:var(--gold)">Finza Diagnóstico</div><div class="eco-product-sub">Pago único · 2–3 semanas</div></div>
+        <div class="eco-product" style="border-color:rgba(230,57,70,0.3)"><div class="eco-product-name" style="color:var(--red)">⚡ Finza Crisis</div><div class="eco-product-sub">Activación en 72hs · Equipo completo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="container">
+    <div class="section-label">03 — PRODUCTOS EN DETALLE</div>
+    <h2 class="section-title reveal">Cada producto,<br>un resultado</h2>
+    <p class="section-sub reveal">Descripción completa de los servicios incluidos en el portafolio 2026.</p>
+
+    <div class="products-grid">
+
+      <!-- Diagnóstico -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-gold">
+          <div>
+            <div class="product-stage dark-text">ENTRADA · PAGO ÚNICO</div>
+            <div class="product-name dark-text">Finza<br>Diagnóstico</div>
+            <div class="product-tagline dark-text">"Antes de actuar, entendé qué está pasando"</div>
+          </div>
+          <div class="product-price dark-text">Gs. 1.500.000 + IVA<br>Pago único · 2–3 semanas</div>
+        </div>
+        <div class="product-card-right">
+          <ul class="features-list feat-gold">
+            <li>Relevamiento financiero, operativo y de estructura organizacional</li>
+            <li>Identificación de focos críticos y prioridades de intervención</li>
+            <li>Informe ejecutivo con hoja de ruta por etapas</li>
+            <li>Sesión de cierre con presentación de resultados a socios</li>
+            <li>Asignación de asesor especialista según necesidad detectada</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Orden 90 -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-teal">
+          <div>
+            <div class="product-stage dark-text">ETAPA 1 · ORGANIZACIÓN</div>
+            <div class="product-name dark-text">Orden 90</div>
+            <div class="product-tagline dark-text">"Organizá tu empresa en 90 días"</div>
+          </div>
+          <div class="product-price dark-text">Gs. 3.000.000 + IVA / mes<br>Duración recomendada: 3 meses</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor">Paula González — General Manager</div>
+          <ul class="features-list">
+            <li>Diagnóstico organizacional profundo y mapeo de roles actuales</li>
+            <li>Diseño de estructura organizacional y organigrama</li>
+            <li>Documentación de procesos clave de la operación</li>
+            <li>Definición de políticas internas básicas de gestión</li>
+            <li>Tablero de KPIs operativos con seguimiento mensual</li>
+            <li>Reuniones estratégicas semanales con la dirección</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Caja Clara -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-teal2">
+          <div>
+            <div class="product-stage dark-text">ETAPA 1 · FINANZAS</div>
+            <div class="product-name dark-text">Caja Clara</div>
+            <div class="product-tagline dark-text">"Controlá tu flujo antes de que te controle él a vos"</div>
+          </div>
+          <div class="product-price dark-text">Gs. 3.000.000 + IVA / mes<br>Duración recomendada: 3 meses</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor">Carlos Bareiro Mersán — Asesor</div>
+          <ul class="features-list">
+            <li>Diagnóstico del flujo de caja actual y situación financiera</li>
+            <li>Presupuesto operativo y proyecciones financieras</li>
+            <li>Control de deudas, vencimientos y obligaciones</li>
+            <li>Análisis de rentabilidad por área o línea de negocio</li>
+            <li>Reporte financiero mensual ejecutivo</li>
+            <li>Reuniones estratégicas semanales con la dirección</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Revenue -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-dark3">
+          <div>
+            <div class="product-stage light-text">ETAPA 2 · COMERCIAL</div>
+            <div class="product-name light-text">Revenue</div>
+            <div class="product-tagline light-text">"Más ventas con estrategia, no con suerte"</div>
+          </div>
+          <div class="product-price light-text">Gs. 3.000.000 + IVA / mes<br>Duración recomendada: 3–6 meses</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor">Carlos Franco Tischler — Asesor</div>
+          <ul class="features-list feat-darkest">
+            <li>Estrategia de captación de clientes y definición de canales</li>
+            <li>Estandarización del proceso comercial completo</li>
+            <li>Coaching al equipo de ventas y gestión de cartera</li>
+            <li>Análisis de mercado, competencia y posicionamiento</li>
+            <li>Métricas comerciales y tablero de resultados en tiempo real</li>
+            <li>Reuniones estratégicas semanales con la dirección</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Capital -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-darkest">
+          <div>
+            <div class="product-stage light-text">ETAPA 2 · FINANCIAMIENTO</div>
+            <div class="product-name light-text">Capital</div>
+            <div class="product-tagline light-text">"Conseguí el financiamiento que tu empresa merece"</div>
+          </div>
+          <div class="product-price light-text">Gs. 3.000.000 + IVA / mes + success fee 1–5%<br>3–6 meses</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor">Carlos Bareiro Mersán — Asesor</div>
+          <ul class="features-list feat-darkest">
+            <li>Evaluación de capacidad de crédito y estructura de capital</li>
+            <li>Preparación de dossier financiero para presentación bancaria</li>
+            <li>Acompañamiento activo en negociaciones con entidades financieras</li>
+            <li>Estrategia de apalancamiento y estructura de deuda óptima</li>
+            <li>Análisis y evaluación de contratos y condiciones de crédito</li>
+            <li>Success fee sobre resultados: 1%–5% según tipo de gestión</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Finza Scale -->
+      <div class="product-card scale-card reveal">
+        <div class="product-card-left c-dark">
+          <div>
+            <div class="product-stage light-text">ETAPA 3 · EXCLUSIVO ★ CUPOS LIMITADOS</div>
+            <div class="product-name light-text">Finza Scale</div>
+            <div class="product-tagline light-text">"Dirección ejecutiva para empresas que quieren crecer en serio"</div>
+          </div>
+          <div class="product-price light-text" style="color:var(--gold); border-color:rgba(233,196,106,0.2)">Gs. 6.000.000 + IVA / mes + success fee<br>Mínimo 6 meses · Solo Guillermo González</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor">Guillermo González — CEO</div>
+          <ul class="features-list">
+            <li>Dirección estratégica y financiera de alto nivel</li>
+            <li>Negociación directa con bancos, inversores y acreedores</li>
+            <li>Mentoría personal al CEO / socio — decisiones de alto impacto</li>
+            <li>Canal directo 24/7 con Guillermo González</li>
+            <li>Acompañamiento en reestructuraciones y crisis complejas</li>
+            <li>Reportes ejecutivos semestrales y anuales</li>
+          </ul>
+          <div class="scale-callout">
+            <p><strong>Máximo 3 clientes simultáneos</strong>Ese límite no es marketing — es la garantía de calidad. La lista de espera es el mejor argumento de venta.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finza Crisis -->
+      <div class="product-card reveal">
+        <div class="product-card-left c-red">
+          <div>
+            <div class="product-stage light-text">⚡ URGENTE · ACTIVACIÓN 72HS</div>
+            <div class="product-name light-text">Finza Crisis</div>
+            <div class="product-tagline light-text">"Cuando el tiempo no espera"</div>
+          </div>
+          <div class="product-price light-text">A cotizar según gravedad<br>Equipo completo activado</div>
+        </div>
+        <div class="product-card-right">
+          <div class="product-advisor" style="border-color:rgba(230,57,70,0.3)">Equipo completo: Guillermo + Paula + asesores</div>
+          <ul class="features-list feat-red">
+            <li>Diagnóstico de crisis express en las primeras 72 horas</li>
+            <li>Plan de acción inmediato con prioridades claras</li>
+            <li>Renegociación urgente de deudas y obligaciones</li>
+            <li>Reestructuración de emergencia operativa y financiera</li>
+            <li>Contención y comunicación con socios, banco y acreedores</li>
+            <li>Se activa en cualquier momento — no requiere consultoría activa</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING -->
+<section id="marketing">
+  <div class="container">
+    <div class="section-label" style="color:var(--teal)">04 — LAYER DE MARKETING</div>
+    <h2 class="section-title light reveal">Finza Signal<br>& Finza Presence</h2>
+    <div class="marketing-note reveal">Upsell natural dentro del proceso de consultoría — no se venden como servicio independiente. Se proponen cuando el cliente lleva 1–2 meses activo.</div>
+    <div class="marketing-grid">
+      <div class="mkt-card reveal">
+        <div class="mkt-card-header mkt-esencial">
+          <div class="mkt-label">PLAN ESENCIAL</div>
+          <div class="mkt-name">Finza Signal</div>
+          <div class="mkt-tagline">"Presencia profesional, sin complicaciones"</div>
+        </div>
+        <div class="mkt-body">
+          <ul class="mkt-features">
+            <li>Facebook + Instagram gestionados</li>
+            <li>8 piezas de contenido por mes (posts y stories)</li>
+            <li>Diseño gráfico con identidad de marca</li>
+            <li>Copywriting con voz de marca definida</li>
+            <li>Reporte mensual de métricas básicas</li>
+            <li>Briefing estratégico inicial con Guillermo — sesión de kickoff</li>
+          </ul>
+          <div class="mkt-price">Gs. 2.500.000 + IVA / mes</div>
+        </div>
+      </div>
+      <div class="mkt-card reveal">
+        <div class="mkt-card-header mkt-completo">
+          <div class="mkt-label">PLAN COMPLETO</div>
+          <div class="mkt-name">Finza Presence</div>
+          <div class="mkt-tagline">"Tu empresa visible, con estrategia detrás"</div>
+        </div>
+        <div class="mkt-body">
+          <ul class="mkt-features">
+            <li>Facebook + Instagram + LinkedIn gestionados</li>
+            <li>12 piezas de contenido por mes (posts, stories, carruseles)</li>
+            <li>Diseño gráfico y producción visual completa</li>
+            <li>Gestión de ads Meta + LinkedIn — presupuesto a cargo del cliente</li>
+            <li>Reporte mensual con análisis y ajustes estratégicos</li>
+            <li>Sesión estratégica mensual con Guillermo + revisión trimestral con Paula</li>
+          </ul>
+          <div class="mkt-price">Gs. 4.500.000 + IVA / mes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="container">
+    <div class="section-label">05 — EL EQUIPO</div>
+    <h2 class="section-title reveal">Asesores y<br>responsabilidades</h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-name">Guillermo González</div>
+        <div class="team-role">CEO</div>
+        <div class="team-bio">Más de 25 años de experiencia en finanzas corporativas, agronegocios, gestión de riesgos, captación de capital y gerenciamiento en crisis. Experto en negociación, estructuración financiera y estrategias de crecimiento. Conocimiento profundo del sector agropecuario y del mercado paraguayo.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-name">Paula González</div>
+        <div class="team-role">General Manager</div>
+        <div class="team-bio">Más de 6 años en finanzas corporativas, administración general de empresas, gestión de organizaciones y contabilidad. Especialista en estructuración financiera, optimización de procesos administrativos y desarrollo de estrategias de crecimiento.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-name">Carlos Bareiro Mersán</div>
+        <div class="team-role">Asesor</div>
+        <div class="team-bio">Licenciado en Administración de Empresas y Diplomado en Finanzas. Más de 25 años en áreas financieras, administrativas y de operaciones. Experiencia en Shell Paraguay, Petrobras Paraguay, Nutrihuevos y otros. Sectores industrial, logístico y de servicios.</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-name">Carlos Franco Tischler</div>
+        <div class="team-role">Asesor</div>
+        <div class="team-bio">Profesional con amplia experiencia en gestión comercial, desarrollo de negocios y liderazgo. Ha trabajado en sectores financiero, comercial y agroindustrial. Formación en Ingeniería Comercial. Visión estratégica, negociación y liderazgo de proyectos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASOS -->
+<section id="pasos">
+  <div class="container">
+    <div class="section-label" style="color:var(--teal)">06 — PRÓXIMOS PASOS</div>
+    <h2 class="section-title light reveal">Plan de<br>lanzamiento</h2>
+    <div class="steps-list reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <div class="step-title">Revisión interna del portafolio</div>
+          <div class="step-desc">Validación de precios, asignación de asesores y materiales por producto.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <div class="step-title">Activación de Diagnóstico como entrada</div>
+          <div class="step-desc">Primer producto en oferta activa — puerta de entrada al ecosistema Finza.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <div class="step-title">Capacitación del equipo comercial</div>
+          <div class="step-desc">Cómo presentar cada producto, cuándo proponer el upsell y cómo manejar objeciones.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <div class="step-title">Lanzamiento oficial del portafolio</div>
+          <div class="step-desc">Comunicación interna y con clientes activos. Presentación al mercado paraguayo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre">
+  <div class="cierre-inner">
+    <div class="cierre-logo">Fin<span>za</span></div>
+    <div class="cierre-sub">Asesoría de Gestión Empresarial · 2026</div>
+    <div class="cierre-tagline">Más allá de las finanzas, hacia el éxito.</div>
+    <a href="tel:+595983600066" class="cierre-contact">📞 +595 983 600066</a>
+    <p class="cierre-legal">Confidencialidad. Este documento es confidencial y destinado estrictamente al uso del destinatario. Puede contener información legalmente privilegiada y confidencial. Cualquier diseminación, distribución o copia queda estrictamente prohibida. Finza · Portafolio Interno 2026.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PANEL DE CONTROL VISUAL
+═══════════════════════════════════════════ -->
+<style>
+  /* Toggle button */
+  #editor-toggle {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--teal); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: background 0.2s, transform 0.2s;
+    color: var(--dark);
+  }
+  #editor-toggle:hover { background: var(--teal2); transform: scale(1.08); }
+  #editor-toggle svg { width: 22px; height: 22px; }
+
+  /* Panel */
+  #editor-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 9998;
+    width: 340px;
+    background: #0A2830;
+    border-left: 1px solid rgba(64,163,147,0.2);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  #editor-panel.open { transform: translateX(0); }
+
+  .ep-header {
+    padding: 1.25rem 1.5rem;
+    background: #061820;
+    border-bottom: 1px solid rgba(64,163,147,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .ep-title {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.9rem;
+    color: #fff; letter-spacing: 0.04em;
+  }
+  .ep-subtitle { font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-top: 1px; }
+  .ep-close {
+    background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.4);
+    padding: 4px; border-radius: 4px; display: flex; transition: color 0.2s;
+  }
+  .ep-close:hover { color: #fff; }
+
+  .ep-body {
+    flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .ep-body::-webkit-scrollbar { width: 4px; }
+  .ep-body::-webkit-scrollbar-track { background: transparent; }
+  .ep-body::-webkit-scrollbar-thumb { background: rgba(64,163,147,0.3); border-radius: 12px; }
+
+  .ep-section-title {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .ep-section-title::after { content: ''; flex: 1; height: 1px; background: rgba(64,163,147,0.15); }
+
+  /* Row */
+  .ep-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+  .ep-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 400; }
+  .ep-label small { display: block; font-size: 0.65rem; color: rgba(255,255,255,0.25); margin-top: 1px; }
+
+  /* Color swatch input */
+  .ep-color-wrap {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ep-color {
+    width: 36px; height: 36px; border-radius: 4px; border: 2px solid rgba(255,255,255,0.1);
+    cursor: pointer; padding: 0; overflow: hidden; flex-shrink: 0;
+  }
+  .ep-color::-webkit-color-swatch-wrapper { padding: 0; }
+  .ep-color::-webkit-color-swatch { border: none; }
+  .ep-hex {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; font-size: 0.75rem; font-family: monospace;
+    padding: 6px 8px; border-radius: 3px; width: 80px; text-align: center;
+  }
+  .ep-hex:focus { outline: none; border-color: var(--teal); }
+
+  /* Font select */
+  .ep-select {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; font-size: 0.78rem; padding: 7px 10px;
+    border-radius: 3px; cursor: pointer; width: 160px;
+  }
+  .ep-select:focus { outline: none; border-color: var(--teal); }
+  .ep-select option { background: #0A2830; }
+
+  /* Slider */
+  .ep-slider-wrap { display: flex; align-items: center; gap: 10px; }
+  .ep-slider {
+    -webkit-appearance: none; width: 120px; height: 3px;
+    background: rgba(255,255,255,0.1); border-radius: 12px; outline: none;
+    cursor: pointer;
+  }
+  .ep-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--teal); cursor: pointer;
+  }
+  .ep-slider-val { font-size: 0.72rem; color: var(--teal); font-family: monospace; min-width: 32px; }
+
+  /* Logo text input */
+  .ep-text-input {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; font-size: 0.78rem; padding: 7px 10px;
+    border-radius: 3px; width: 160px;
+  }
+  .ep-text-input:focus { outline: none; border-color: var(--teal); }
+
+  /* Logo SVG switch */
+  .ep-logo-preview {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(64,163,147,0.15);
+    border-radius: 4px; padding: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.75rem; min-height: 64px;
+  }
+
+  /* Toggle switch */
+  .ep-toggle-wrap { display: flex; align-items: center; gap: 10px; }
+  .ep-switch { position: relative; width: 38px; height: 20px; flex-shrink: 0; }
+  .ep-switch input { opacity: 0; width: 0; height: 0; }
+  .ep-slider-sw {
+    position: absolute; inset: 0; background: rgba(255,255,255,0.1);
+    border-radius: 20px; cursor: pointer; transition: 0.25s;
+  }
+  .ep-slider-sw::before {
+    content: ''; position: absolute; width: 14px; height: 14px;
+    left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s;
+  }
+  .ep-switch input:checked + .ep-slider-sw { background: var(--teal); }
+  .ep-switch input:checked + .ep-slider-sw::before { transform: translateX(18px); }
+  .ep-toggle-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+
+  /* Buttons */
+  .ep-btn-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+  .ep-btn {
+    flex: 1; padding: 9px; border-radius: 3px; border: none; cursor: pointer;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.72rem;
+    letter-spacing: 0.06em; transition: all 0.2s;
+  }
+  .ep-btn-primary { background: var(--teal); color: var(--dark); }
+  .ep-btn-primary:hover { background: var(--teal2); }
+  .ep-btn-ghost { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+  .ep-btn-ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  /* Preset chips */
+  .ep-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .ep-preset {
+    padding: 5px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.5);
+    font-size: 0.7rem; cursor: pointer; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    transition: all 0.2s;
+  }
+  .ep-preset:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* Toast */
+  #ep-toast {
+    position: fixed; bottom: 6rem; right: 2rem; z-index: 10000;
+    background: var(--teal); color: var(--dark);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 0.78rem;
+    padding: 10px 18px; border-radius: 3px;
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+  }
+  #ep-toast.show { transform: translateY(0); opacity: 1; }
+</style>
+
+<!-- Toggle button -->
+<button id="editor-toggle" title="Abrir editor visual">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>
+  </svg>
+</button>
+
+<!-- Panel -->
+<div id="editor-panel">
+  <div class="ep-header">
+    <div>
+      <div class="ep-title">✦ Editor Visual</div>
+      <div class="ep-subtitle">Cambios en tiempo real</div>
+    </div>
+    <button class="ep-close" id="editor-close" title="Cerrar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="ep-body">
+
+    <!-- LOGO -->
+    <div>
+      <div class="ep-section-title">Logo & Marca</div>
+      <div class="ep-logo-preview" id="logo-preview-box">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="logo-mark-preview" style="width:28px;height:28px;position:relative;flex-shrink:0;">
+            <div style="position:absolute;left:0;right:0;height:3px;top:3px;background:#F0F0F0;border-radius:1px;"></div>
+            <div id="lm-bar2" style="position:absolute;left:0;height:3px;top:12px;background:#40A393;border-radius:1px;width:80%;transform:skewY(-8deg);"></div>
+            <div style="position:absolute;left:0;right:0;height:3px;top:21px;background:#F0F0F0;border-radius:1px;"></div>
+          </div>
+          <span id="logo-text-preview" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:1.4rem;color:#fff;letter-spacing:-0.02em;">Finza</span>
+        </div>
+      </div>
+      <div class="ep-row">
+        <span class="ep-label">Texto del logo</span>
+        <input class="ep-text-input" id="logo-text-input" value="Finza" maxlength="20">
+      </div>
+      <div class="ep-row">
+        <span class="ep-label">Mostrar ícono<small>Barras geométricas</small></span>
+        <label class="ep-switch">
+          <input type="checkbox" id="logo-icon-toggle" checked>
+          <span class="ep-slider-sw"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- COLORES -->
+    <div>
+      <div class="ep-section-title">Colores</div>
+
+      <div class="ep-row">
+        <span class="ep-label">Color principal<small>Fondos oscuros, nav</small></span>
+        <div class="ep-color-wrap">
+          <input type="color" class="ep-color" id="c-dark" value="#02373F">
+          <input class="ep-hex" id="h-dark" value="#02373F" maxlength="7">
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Acento primario<small>Botones, links, íconos</small></span>
+        <div class="ep-color-wrap">
+          <input type="color" class="ep-color" id="c-teal" value="#40A393">
+          <input class="ep-hex" id="h-teal" value="#40A393" maxlength="7">
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Acento secundario<small>Hover, variantes</small></span>
+        <div class="ep-color-wrap">
+          <input type="color" class="ep-color" id="c-teal2" value="#2A9D8F">
+          <input class="ep-hex" id="h-teal2" value="#2A9D8F" maxlength="7">
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Fondo claro<small>Secciones, texto</small></span>
+        <div class="ep-color-wrap">
+          <input type="color" class="ep-color" id="c-light" value="#F0F0F0">
+          <input class="ep-hex" id="h-light" value="#F0F0F0" maxlength="7">
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Dorado (Scale)<small>Producto exclusivo</small></span>
+        <div class="ep-color-wrap">
+          <input type="color" class="ep-color" id="c-gold" value="#E9C46A">
+          <input class="ep-hex" id="h-gold" value="#E9C46A" maxlength="7">
+        </div>
+      </div>
+
+      <!-- Presets -->
+      <div style="margin-top:0.5rem;">
+        <div style="font-size:0.65rem;color:rgba(255,255,255,0.3);margin-bottom:0.5rem;letter-spacing:0.08em;">PALETAS RÁPIDAS</div>
+        <div class="ep-presets">
+          <button class="ep-preset" data-preset="finza">Finza Original</button>
+          <button class="ep-preset" data-preset="navy">Navy Premium</button>
+          <button class="ep-preset" data-preset="slate">Slate Moderno</button>
+          <button class="ep-preset" data-preset="forest">Forest</button>
+          <button class="ep-preset" data-preset="midnight">Midnight</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPOGRAFÍA -->
+    <div>
+      <div class="ep-section-title">Tipografía</div>
+
+      <div class="ep-row">
+        <span class="ep-label">Fuente de títulos<small>Headings, nav, logo</small></span>
+        <select class="ep-select" id="font-heading">
+          <option value="'Syne', sans-serif" selected>Syne (actual)</option>
+          <option value="'Playfair Display', serif">Playfair Display</option>
+          <option value="'Oswald', sans-serif">Oswald</option>
+          <option value="'Raleway', sans-serif">Raleway</option>
+          <option value="'Bebas Neue', cursive">Bebas Neue</option>
+          <option value="'Montserrat', sans-serif">Montserrat</option>
+          <option value="'Barlow Condensed', sans-serif">Barlow Condensed</option>
+          <option value="Georgia, serif">Georgia</option>
+        </select>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Fuente de cuerpo<small>Párrafos, listas</small></span>
+        <select class="ep-select" id="font-body">
+          <option value="'DM Sans', sans-serif" selected>DM Sans (actual)</option>
+          <option value="'Lato', sans-serif">Lato</option>
+          <option value="'Source Sans 3', sans-serif">Source Sans 3</option>
+          <option value="'Nunito', sans-serif">Nunito</option>
+          <option value="'IBM Plex Sans', sans-serif">IBM Plex Sans</option>
+          <option value="'Libre Baskerville', serif">Libre Baskerville</option>
+          <option value="'Merriweather', serif">Merriweather</option>
+        </select>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Tamaño base<small>Texto de cuerpo</small></span>
+        <div class="ep-slider-wrap">
+          <input type="range" class="ep-slider" id="font-size" min="12" max="20" value="15" step="1">
+          <span class="ep-slider-val" id="font-size-val">15px</span>
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Espaciado letras<small>Títulos principales</small></span>
+        <div class="ep-slider-wrap">
+          <input type="range" class="ep-slider" id="letter-spacing" min="-5" max="5" value="-4" step="1">
+          <span class="ep-slider-val" id="letter-spacing-val">-0.04em</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESPACIADO -->
+    <div>
+      <div class="ep-section-title">Layout & Espaciado</div>
+
+      <div class="ep-row">
+        <span class="ep-label">Radio de bordes<small>Cards y botones</small></span>
+        <div class="ep-slider-wrap">
+          <input type="range" class="ep-slider" id="border-radius" min="0" max="40" value="12" step="1">
+          <span class="ep-slider-val" id="border-radius-val">12px</span>
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Ancho columna izq.<small>Cards de producto</small></span>
+        <div class="ep-slider-wrap">
+          <input type="range" class="ep-slider" id="card-left-width" min="180" max="380" value="280" step="10">
+          <span class="ep-slider-val" id="card-left-width-val">280px</span>
+        </div>
+      </div>
+
+      <div class="ep-row">
+        <span class="ep-label">Sombras en cards</span>
+        <label class="ep-switch">
+          <input type="checkbox" id="shadows-toggle" checked>
+          <span class="ep-slider-sw"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ACCIONES -->
+    <div>
+      <div class="ep-section-title">Acciones</div>
+      <div class="ep-btn-row">
+        <button class="ep-btn ep-btn-primary" id="btn-export">⬇ Exportar CSS</button>
+        <button class="ep-btn ep-btn-ghost" id="btn-reset">↺ Resetear</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="ep-toast">✓ ¡Copiado al portapapeles!</div>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i % 4) * 0.08 + 's';
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // ── NAV ACTIVE ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+
+  // ── PANEL TOGGLE ──
+  const panel = document.getElementById('editor-panel');
+  const toggleBtn = document.getElementById('editor-toggle');
+  const closeBtn = document.getElementById('editor-close');
+  toggleBtn.addEventListener('click', () => panel.classList.toggle('open'));
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('ep-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ── CSS VAR HELPER ──
+  const root = document.documentElement;
+  function setVar(name, value) { root.style.setProperty(name, value); }
+
+  // ── COLOR BINDINGS ──
+  const colorPairs = [
+    { color: 'c-dark',  hex: 'h-dark',  varName: '--dark' },
+    { color: 'c-teal',  hex: 'h-teal',  varName: '--teal' },
+    { color: 'c-teal2', hex: 'h-teal2', varName: '--teal2' },
+    { color: 'c-light', hex: 'h-light', varName: '--light' },
+    { color: 'c-gold',  hex: 'h-gold',  varName: '--gold' },
+  ];
+
+  colorPairs.forEach(({ color, hex, varName }) => {
+    const colorEl = document.getElementById(color);
+    const hexEl   = document.getElementById(hex);
+
+    colorEl.addEventListener('input', () => {
+      hexEl.value = colorEl.value;
+      setVar(varName, colorEl.value);
+      updateLogoBars();
+    });
+
+    hexEl.addEventListener('input', () => {
+      const val = hexEl.value;
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        colorEl.value = val;
+        setVar(varName, val);
+        updateLogoBars();
+      }
+    });
+  });
+
+  // ── LOGO TEXT ──
+  const logoTextInput = document.getElementById('logo-text-input');
+  const logoTextPreview = document.getElementById('logo-text-preview');
+
+  function updateLogoText(val) {
+    // Nav logo
+    document.querySelector('.nav-title').textContent = val;
+    // Hero logo words (split first 3 chars + rest)
+    const heroLogo = document.querySelector('.cierre-logo');
+    if (heroLogo && val.length > 0) {
+      const split = Math.max(1, Math.floor(val.length * 0.6));
+      heroLogo.innerHTML = val.slice(0, split) + '<span>' + val.slice(split) + '</span>';
+    }
+    // Preview
+    logoTextPreview.textContent = val;
+  }
+
+  logoTextInput.addEventListener('input', () => updateLogoText(logoTextInput.value));
+
+  // ── LOGO ICON TOGGLE ──
+  const logoIconToggle = document.getElementById('logo-icon-toggle');
+  logoIconToggle.addEventListener('change', () => {
+    document.querySelectorAll('.nav-logo-mark').forEach(el => {
+      el.style.display = logoIconToggle.checked ? 'block' : 'none';
+    });
+  });
+
+  // ── UPDATE LOGO BARS COLOR ──
+  function updateLogoBars() {
+    const t = document.getElementById('c-teal').value;
+    const lmBar2 = document.getElementById('lm-bar2');
+    if (lmBar2) lmBar2.style.background = t;
+  }
+
+  // ── FONT HEADING ──
+  const fontHeadingEl = document.getElementById('font-heading');
+  const googleFontsMap = {
+    "'Playfair Display', serif": 'Playfair+Display:wght@400;700;800',
+    "'Oswald', sans-serif": 'Oswald:wght@400;600;700',
+    "'Raleway', sans-serif": 'Raleway:wght@400;600;700;800',
+    "'Bebas Neue', cursive": 'Bebas+Neue',
+    "'Montserrat', sans-serif": 'Montserrat:wght@400;600;700;800',
+    "'Barlow Condensed', sans-serif": 'Barlow+Condensed:wght@400;600;700',
+  };
+  const loadedFonts = new Set();
+
+  function loadGoogleFont(query) {
+    if (!query || loadedFonts.has(query)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${query}&display=swap`;
+    document.head.appendChild(link);
+    loadedFonts.add(query);
+  }
+
+  fontHeadingEl.addEventListener('change', () => {
+    const val = fontHeadingEl.value;
+    if (googleFontsMap[val]) loadGoogleFont(googleFontsMap[val]);
+    // Apply to all heading elements
+    document.querySelectorAll('.hero-h1, .section-title, .cierre-logo, .nav-title, .product-name, .mkt-name, .team-name, .step-title, .ep-title, .hero-stat-num').forEach(el => {
+      el.style.fontFamily = val;
+    });
+    logoTextPreview.style.fontFamily = val;
+  });
+
+  // ── FONT BODY ──
+  const fontBodyEl = document.getElementById('font-body');
+  const bodyFontsMap = {
+    "'Lato', sans-serif": 'Lato:wght@300;400;700',
+    "'Source Sans 3', sans-serif": 'Source+Sans+3:wght@300;400;600',
+    "'Nunito', sans-serif": 'Nunito:wght@300;400;600',
+    "'IBM Plex Sans', sans-serif": 'IBM+Plex+Sans:wght@300;400;500',
+    "'Libre Baskerville', serif": 'Libre+Baskerville:wght@400;700',
+    "'Merriweather', serif": 'Merriweather:wght@300;400;700',
+  };
+
+  fontBodyEl.addEventListener('change', () => {
+    const val = fontBodyEl.value;
+    if (bodyFontsMap[val]) loadGoogleFont(bodyFontsMap[val]);
+    document.body.style.fontFamily = val;
+  });
+
+  // ── FONT SIZE ──
+  const fontSizeEl  = document.getElementById('font-size');
+  const fontSizeVal = document.getElementById('font-size-val');
+  fontSizeEl.addEventListener('input', () => {
+    const v = fontSizeEl.value + 'px';
+    fontSizeVal.textContent = v;
+    document.querySelectorAll('.features-list li, .hero-sub, .section-sub, .team-bio, .step-desc, .mkt-features li').forEach(el => {
+      el.style.fontSize = fontSizeEl.value / 16 + 'rem';
+    });
+  });
+
+  // ── LETTER SPACING ──
+  const lsEl  = document.getElementById('letter-spacing');
+  const lsVal = document.getElementById('letter-spacing-val');
+  lsEl.addEventListener('input', () => {
+    const em = (lsEl.value / 100).toFixed(2) + 'em';
+    lsVal.textContent = em;
+    document.querySelectorAll('.hero-h1, .section-title, .cierre-logo').forEach(el => {
+      el.style.letterSpacing = em;
+    });
+  });
+
+  // ── BORDER RADIUS ──
+  const brEl  = document.getElementById('border-radius');
+  const brVal = document.getElementById('border-radius-val');
+  brEl.addEventListener('input', () => {
+    const v = brEl.value + 'px';
+    brVal.textContent = v;
+    document.querySelectorAll('.product-card, .team-card, .mkt-card, .btn-primary, .btn-ghost, .nav-cta, .ep-btn, .eco-product').forEach(el => {
+      el.style.borderRadius = v;
+    });
+  });
+
+  // ── CARD LEFT WIDTH ──
+  const clwEl  = document.getElementById('card-left-width');
+  const clwVal = document.getElementById('card-left-width-val');
+  clwEl.addEventListener('input', () => {
+    const v = clwEl.value + 'px';
+    clwVal.textContent = v;
+    document.querySelectorAll('.product-card').forEach(el => {
+      el.style.gridTemplateColumns = v + ' 1fr';
+    });
+  });
+
+  // ── SHADOWS TOGGLE ──
+  const shadowToggle = document.getElementById('shadows-toggle');
+  shadowToggle.addEventListener('change', () => {
+    const val = shadowToggle.checked ? '' : 'none';
+    document.querySelectorAll('.product-card, .team-card').forEach(el => {
+      el.style.boxShadow = val;
+    });
+  });
+
+  // ── COLOR PRESETS ──
+  const presets = {
+    finza:    { dark: '#02373F', teal: '#40A393', teal2: '#2A9D8F', light: '#F0F0F0', gold: '#E9C46A' },
+    navy:     { dark: '#1B2A4A', teal: '#4A90D9', teal2: '#2E6DB4', light: '#F4F6FA', gold: '#F5A623' },
+    slate:    { dark: '#2C3E50', teal: '#1ABC9C', teal2: '#16A085', light: '#ECF0F1', gold: '#F39C12' },
+    forest:   { dark: '#1B3A2D', teal: '#52B788', teal2: '#3A8C65', light: '#F0F4F1', gold: '#D4A843' },
+    midnight: { dark: '#0D0D1A', teal: '#7B68EE', teal2: '#5A50CC', light: '#F0EFF8', gold: '#FFD700' },
+  };
+
+  document.querySelectorAll('.ep-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = presets[btn.dataset.preset];
+      if (!p) return;
+      Object.entries(p).forEach(([key, val]) => {
+        const colorEl = document.getElementById('c-' + key);
+        const hexEl   = document.getElementById('h-' + key);
+        const varMap  = { dark: '--dark', teal: '--teal', teal2: '--teal2', light: '--light', gold: '--gold' };
+        if (colorEl) colorEl.value = val;
+        if (hexEl)   hexEl.value   = val;
+        setVar(varMap[key], val);
+      });
+      updateLogoBars();
+      showToast('✦ Paleta aplicada');
+    });
+  });
+
+  // ── EXPORT CSS ──
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const vars = colorPairs.map(({ varName, color }) => {
+      return `  ${varName}: ${document.getElementById(color).value};`;
+    }).join('\n');
+    const headingFont = fontHeadingEl.value;
+    const bodyFont    = fontBodyEl.value;
+    const css = `:root {\n${vars}\n}\n\nbody { font-family: ${bodyFont}; }\n.hero-h1, .section-title, .nav-title { font-family: ${headingFont}; }`;
+    navigator.clipboard.writeText(css).then(() => showToast('✓ CSS copiado al portapapeles'));
+  });
+
+  // ── RESET ──
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    const defaults = { dark: '#02373F', teal: '#40A393', teal2: '#2A9D8F', light: '#F0F0F0', gold: '#E9C46A' };
+    colorPairs.forEach(({ color, hex, varName }) => {
+      const key = color.replace('c-','');
+      document.getElementById(color).value = defaults[key];
+      document.getElementById(hex).value   = defaults[key];
+      setVar(varName, defaults[key]);
+    });
+    document.body.style.fontFamily = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+    fontHeadingEl.value = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+    fontBodyEl.value    = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+    fontSizeEl.value    = 15; fontSizeVal.textContent = '15px';
+    lsEl.value          = -4; lsVal.textContent = '-0.04em';
+    brEl.value = 12; brVal.textContent = '12px';;
+    clwEl.value         = 280; clwVal.textContent = '280px';
+    document.querySelectorAll('.hero-h1,.section-title,.cierre-logo,.nav-title,.product-name,.mkt-name,.team-name,.step-title,.hero-stat-num').forEach(el => el.style.fontFamily = '');
+    document.querySelectorAll('.product-card').forEach(el => el.style.gridTemplateColumns = '280px 1fr');
+    document.querySelectorAll('.product-card,.team-card,.mkt-card,.btn-primary,.btn-ghost,.nav-cta,.eco-product').forEach(el => el.style.borderRadius = '');
+    document.querySelectorAll('.features-list li,.hero-sub,.section-sub,.team-bio,.step-desc').forEach(el => el.style.fontSize = '');
+    logoTextInput.value = 'Finza';
+    updateLogoText('Finza');
+    updateLogoBars();
+    showToast('↺ Valores reseteados');
+  });
+</script>
+</body>
+</html>
